@@ -1,0 +1,176 @@
+{
+  "name": "X",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -848,
+        -80
+      ],
+      "id": "c24f6c6f-8a5f-4ded-b58d-0dd8c0a36f25",
+      "name": "When chat message received",
+      "webhookId": "458be285-225c-4cab-913f-c0473cefc82e"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        -384,
+        -64
+      ],
+      "id": "688805f3-f81e-40c3-89dd-0263552e825d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        80
+      ],
+      "id": "73fc6608-9082-47e5-96fd-29f63cb1405b",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "wFGfIUxjyCLxp8Ir",
+          "name": "Groq account 3"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -352,
+        160
+      ],
+      "id": "1e6ade73-46d2-458a-9af5-0a98fafb419d",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Text', ``, 'string') }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.twitterTool",
+      "typeVersion": 2,
+      "position": [
+        16,
+        128
+      ],
+      "id": "959f2443-e4fc-44f9-80d5-8fc2f7da9415",
+      "name": "Create Tweet in X",
+      "credentials": {
+        "twitterOAuth2Api": {
+          "id": "DZISNowSKRsjzlNI",
+          "name": "X account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "user",
+        "user": {
+          "__rl": true,
+          "mode": "username",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('User', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.twitterTool",
+      "typeVersion": 2,
+      "position": [
+        -128,
+        128
+      ],
+      "id": "29eae736-8c2e-4c5c-8fa8-50447c81ddc1",
+      "name": "Get User in X",
+      "credentials": {
+        "twitterOAuth2Api": {
+          "id": "DZISNowSKRsjzlNI",
+          "name": "X account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Tweet in X": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get User in X": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f2713218-e0e5-4d09-9066-feaf6d172079",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7efabb76f518ad05196cfaaf926b82a88cf40730926c9ab0d3bde6e2ca73901d"
+  },
+  "id": "geKZfPJDODBu9UFz",
+  "tags": []
+}
